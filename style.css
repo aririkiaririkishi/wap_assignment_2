@@ -1,0 +1,316 @@
+/* ==========================================================
+   style.css - Styling for Shishir Tiwari's profile page
+   WAP Assignment 2 (external stylesheet, selectors, box model, Flexbox)
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. SETUP
+   ---------------------------------------------------------- */
+
+/* Colour palette stored in variables: change a value here and the whole page updates */
+:root {
+    --navy: #1e3a5f;          /* headings, header, table head, button */
+    --accent: #2f6db5;        /* hover and focus colour */
+    --page-bg: #eaf0f7;       /* page background behind the cards */
+    --card-bg: #ffffff;       /* inside of every card */
+    --border: #cfdae8;        /* card and form borders */
+    --text: #1f2a37;          /* main body text */
+    --footer-bg: #d7e2f2;     /* footer strip */
+}
+
+/* Applies border-box to EVERY element: width includes padding and border,
+   so boxes never grow wider than we set them */
+* {
+    box-sizing: border-box;
+}
+
+
+/* ----------------------------------------------------------
+   2. TYPOGRAPHY AND COLOURS
+   ---------------------------------------------------------- */
+
+body {
+    /* First choice font, then fallbacks if it is not installed */
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;                 /* unitless, so it scales with the font size */
+    color: var(--text);               /* text colour for the whole page */
+    background-color: var(--page-bg); /* page background colour */
+    margin: 0;                        /* removes the default 8px browser gap */
+    scroll-behavior: smooth;          /* nav links glide to their section */
+}
+
+h1, h2, h3 {
+    color: var(--navy);               /* one colour for all headings */
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+h1 { font-size: 2.4rem; margin-bottom: 0.4rem; }   /* h1 is larger than... */
+h2 { font-size: 1.5rem; margin-bottom: 1rem; }     /* ...h2 */
+h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+
+a {
+    color: var(--accent);
+}
+
+
+/* ----------------------------------------------------------
+   3. HEADER AND NAVIGATION
+   ---------------------------------------------------------- */
+
+/* Coloured banner with centred text */
+.site-header {
+    background-color: var(--navy);
+    color: #ffffff;
+    text-align: center;           /* centres the name and tagline */
+    padding: 2.5rem 1rem 1rem;
+}
+
+.site-header h1 {
+    color: #ffffff;               /* white heading is readable on the navy banner */
+}
+
+.site-header p {
+    margin: 0;
+    color: #dbe6f6;               /* light text on dark background keeps contrast high */
+}
+
+/* The nav is the PARENT, its four links are the flex items */
+.site-nav {
+    display: flex;                /* puts the links in one row */
+    justify-content: center;      /* centres the row horizontally */
+    flex-wrap: wrap;              /* links drop to a new line on very small screens */
+    gap: 0.5rem;                  /* space between the links (replaces the | characters) */
+    background-color: var(--navy);
+    padding: 0.5rem 1rem 1.5rem;
+}
+
+.site-nav a {
+    color: #ffffff;
+    text-decoration: none;        /* removes the underline */
+    padding: 0.5rem 1rem;         /* bigger click area */
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+/* Hover effect: pseudo-class :hover changes the link while the mouse is on it */
+.site-nav a:hover {
+    background-color: var(--accent);
+}
+
+
+/* ----------------------------------------------------------
+   4. BOX MODEL
+   ---------------------------------------------------------- */
+
+/* Main area: fixed readable width, centred on the page */
+main {
+    max-width: 800px;             /* stops lines getting too long on wide screens */
+    margin: 0 auto;               /* auto left and right margins centre the block */
+    padding: 1.5rem 1rem;
+}
+
+/* Every section looks like a card */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);       /* the border sits between padding and margin */
+    border-radius: 12px;                   /* rounded corners */
+    padding: 1.5rem;                       /* space INSIDE the border */
+    margin-bottom: 1.5rem;                 /* space OUTSIDE the border, below the card */
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Hover effect for cards: soft shadow and a stronger border */
+.card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.15);
+}
+
+/* Round photo: equal width and height + 50% radius = perfect circle */
+.profile-photo {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;            /* crops the photo instead of stretching it */
+    border-radius: 50%;           /* makes the square image round */
+    border: 4px solid var(--border);
+    margin-bottom: 1rem;
+}
+
+
+/* ----------------------------------------------------------
+   5. FLEXBOX LAYOUT (Interests and Goals)
+   ---------------------------------------------------------- */
+
+/* Parent: the div that wraps the two boxes */
+.interests-row {
+    display: flex;
+    flex-wrap: wrap;              /* lets the boxes drop onto separate lines on a narrow window */
+    gap: 1.5rem 2rem;             /* row gap and column gap between the boxes */
+}
+
+/* Items: flex shorthand = grow shrink starting-width.
+   Each box starts at 220px and grows to share the space, so two fit side by side
+   on a wide window and they stack when there is less than 440px of room */
+.interest-box {
+    flex: 1 1 220px;
+}
+
+.interest-box ul,
+.interest-box ol {
+    margin: 0;
+    padding-left: 1.4rem;         /* keeps the bullets and numbers inside the box */
+}
+
+
+/* ----------------------------------------------------------
+   6. TABLE
+   ---------------------------------------------------------- */
+
+.edu-table {
+    width: 100%;
+    border-collapse: collapse;    /* joins the double borders into single lines */
+}
+
+.edu-table th,
+.edu-table td {
+    padding: 0.7rem 0.8rem;       /* breathing room inside each cell */
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.edu-table th {
+    background-color: var(--navy);   /* coloured header row */
+    color: #ffffff;
+}
+
+/* Light stripes make long tables easier to scan */
+.edu-table tbody tr:nth-child(even) {
+    background-color: #f4f7fb;
+}
+
+
+/* ----------------------------------------------------------
+   6. FORM
+   ---------------------------------------------------------- */
+
+/* Labels for text fields sit above their field */
+.contact-form p label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+/* The <br> in the Message paragraph is no longer needed because the label is a block */
+.contact-form br {
+    display: none;
+}
+
+/* Only elements with class="field" get this, so radio buttons and checkboxes are NOT stretched */
+.field {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;                /* fields use the page font instead of the browser default */
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+textarea.field {
+    resize: vertical;             /* user can only drag taller, never wider than the card */
+}
+
+/* :focus styles the field that currently has the cursor */
+.field:focus {
+    outline: none;                /* replaced by the visible border and glow below */
+    border-color: var(--accent);
+    background-color: #f3f8ff;
+    box-shadow: 0 0 0 3px rgba(47, 109, 181, 0.25);
+}
+
+/* Boxes around the radio buttons and checkboxes */
+.choice-group {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem 0.8rem;
+    margin: 0 0 1rem;
+    min-width: 0;                 /* stops the fieldset from forcing a sideways scrollbar */
+}
+
+.choice-group legend {
+    padding: 0 0.4rem;
+    font-weight: 600;
+}
+
+.choice-group label {
+    margin-right: 0.9rem;
+}
+
+/* Send button */
+.btn {
+    background-color: var(--navy);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.6rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;              /* hand cursor shows it is clickable */
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* Hover effect for the button: lighter colour and a tiny lift */
+.btn:hover {
+    background-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+
+/* ----------------------------------------------------------
+   FOOTER
+   ---------------------------------------------------------- */
+
+.site-footer {
+    background-color: var(--footer-bg);
+    text-align: center;
+    padding: 1.2rem 1rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: var(--navy);
+}
+
+
+/* ----------------------------------------------------------
+   SMALL SCREENS
+   ---------------------------------------------------------- */
+
+/* Applies only when the window is 480px wide or less (phones) */
+@media (max-width: 480px) {
+    h1 { font-size: 1.9rem; }     /* keeps the name from wrapping awkwardly */
+    .card { padding: 1rem; }      /* less padding gives the content more room */
+
+    /* Tighter nav links so all four still fit in one row */
+    .site-nav { gap: 0.25rem; }
+    .site-nav a { padding: 0.5rem 0.45rem; }
+
+    /* Smaller text and padding so the table fits inside its card (no overflow) */
+    .edu-table { font-size: 0.9rem; }
+    .edu-table th,
+    .edu-table td { padding: 0.5rem 0.4rem; }
+
+    /* Two-column grid: each radio/checkbox stays on the same line as its label */
+    .choice-group {
+        display: grid;
+        grid-template-columns: auto 1fr;   /* small column for the input, rest for the label */
+        align-items: center;
+        gap: 0.35rem 0.5rem;
+    }
+}

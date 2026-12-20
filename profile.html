@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shishir Tiwari | Student Profile</title>
+    <!-- Connects this page to the external stylesheet (all styling lives in style.css) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="top" class="site-header">
+        <h1>Shishir Tiwari</h1>
+        <p>Computer engineering student, still figuring out the web one tag at a time.</p>
+    </header>
+
+    <nav class="site-nav">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <section id="about" class="card">
+            <h2>About Me</h2>
+            <img class="profile-photo" src="images/photo.jpg" alt="Photo of Shishir Tiwari">
+            <p>
+                I'm in my third year of computer engineering. I like it when something
+                I code finally works, even if it took me way too long to find the mistake.
+                This semester I'm learning how websites are actually built.
+            </p>
+        </section>
+
+        <section id="education" class="card">
+            <h2>Education</h2>
+            <table class="edu-table">
+                <thead>
+                    <tr>
+                        <th>Level</th>
+                        <th>Institution</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bachelor in Computer Engineering</td>
+                        <td>Advanced college of Engineering and Management</td>
+                        <td>Start year - 2024</td>
+                    </tr>
+                    <tr>
+                        <td>+2 Science</td>
+                        <td>Kathmandu Model college</td>
+                        <td>2022-2024</td>
+                    </tr>
+                    <tr>
+                        <td>SEE</td>
+                        <td>Horizon English Boarding School</td>
+                        <td>Passed year- 2022</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="interests" class="card">
+            <h2>Interests and Goals</h2>
+
+            <!-- Flex parent: holds the two boxes side by side -->
+            <div class="interests-row">
+
+                <!-- Flex item 1: hobbies -->
+                <div class="interest-box">
+                    <h3>Things I do for fun</h3>
+                    <ul>
+                        <li>Playing futsal with friends</li>
+                        <li>Listening to music</li>
+                        <li>Watching tech videos on YouTube</li>
+                        <li>Going on short hikes</li>
+                    </ul>
+                </div>
+
+                <!-- Flex item 2: goals -->
+                <div class="interest-box">
+                    <h3>My goals this semester</h3>
+                    <ol>
+                        <li>Make a small website on my own</li>
+                        <li>Get comfortable with JavaScript</li>
+                        <li>Stop leaving assignments to the last day</li>
+                    </ol>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="card">
+            <h2>Contact Me</h2>
+            <form method="post" class="contact-form">
+                <p>
+                    <label for="fullname">Full name:</label>
+                    <input type="text" id="fullname" name="fullname" class="field" required>
+                </p>
+
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" class="field" required>
+                </p>
+
+                <p>
+                    <label for="phone">Phone (10 digits):</label>
+                    <input type="tel" id="phone" name="phone" class="field" pattern="[0-9]{10}" maxlength="10" title="Enter exactly 10 digits" required>
+                </p>
+
+                <fieldset class="choice-group">
+                    <legend>Gender</legend>
+                    <input type="radio" id="male" name="gender" value="male">
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="female">
+                    <label for="female">Female</label>
+                    <input type="radio" id="other" name="gender" value="other">
+                    <label for="other">Other</label>
+                </fieldset>
+
+                <p>
+                    <label for="program">Program:</label>
+                    <select id="program" name="program" class="field" required>
+                        <option value="">-- Select --</option>
+                        <option value="computer">Computer Engineering</option>
+                        <option value="electronics">Electronics Engineering</option>
+                        <option value="civil">Civil Engineering</option>
+                    </select>
+                </p>
+
+                <fieldset class="choice-group">
+                    <legend>Interests</legend>
+                    <input type="checkbox" id="webdev" name="interests" value="webdev">
+                    <label for="webdev">Web development</label>
+                    <input type="checkbox" id="ai" name="interests" value="ai">
+                    <label for="ai">AI</label>
+                    <input type="checkbox" id="networks" name="interests" value="networks">
+                    <label for="networks">Networks</label>
+                </fieldset>
+
+                <p>
+                    <label for="message">Message:</label><br>
+                    <textarea id="message" name="message" class="field" rows="4" cols="40"></textarea>
+                </p>
+
+                <button type="submit" class="btn">Send</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Shishir Tiwari | <a href="#top">Back to top</a></p>
+    </footer>
+
+</body>
+</html>
